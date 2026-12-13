@@ -1,0 +1,6 @@
+{
+  "name": "PDF Scaner",
+  "description": "Fast on-device document, QR code, barcode, and OCR text scanner with multi-page PDF export and QR generator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

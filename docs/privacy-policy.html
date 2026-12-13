@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — PDF Scaner</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #059669;
+      --accent-soft: #ecfdf5;
+      --primary: #2563eb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #111827;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --border: #1e293b;
+        --accent: #10b981;
+        --accent-soft: rgba(16, 185, 129, 0.14);
+        --primary: #60a5fa;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .nav a {
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--surface);
+    }
+    .nav a.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      line-height: 1.2;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 14px;
+    }
+    .badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    a.link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <nav class="nav" aria-label="Legal navigation">
+      <a href="./privacy-policy.html" class="active">Privacy Policy</a>
+      <a href="./terms-of-service.html">Terms of Service</a>
+    </nav>
+
+    <header class="hero">
+      <h1>Privacy Policy — PDF Scaner</h1>
+      <p class="meta">Effective Date: December 12, 2026 &bull; App ID: <code>com.aistudio.scancraft.qrxmvd</code></p>
+      <p>PDF Scaner is built with an on-device-first architecture. Scan, edit, sign, and convert PDFs privately with zero third-party ad tracking and full control over cloud sync and data deletion.</p>
+      <div class="badges">
+        <span class="badge">Zero Ad Tracking</span>
+        <span class="badge">AES-256 Vault</span>
+        <span class="badge">On-Device First</span>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>1. Information We Collect</h2>
+      <ul>
+        <li><strong>Guest Mode (No Account Required):</strong> You can scan, crop, convert, sign, and organize PDFs completely offline on your device without creating an account. In Guest Mode, we do not collect your name, email address, or personal profile.</li>
+        <li><strong>Google Sign-In &amp; Cloud Sync:</strong> If you choose to sign in with Google, we receive your basic Google profile information (display name, email address, profile photo URL, and unique user identifier) strictly to authenticate your account and sync your scan metadata and preferences across your devices.</li>
+        <li><strong>Document Content:</strong> Scanned images, generated PDFs, e-signatures, annotations, folders, tags, and OCR text remain under your control on your device, and synced scan records are stored privately under your authenticated account.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>2. Permissions &amp; Device Access</h2>
+      <ul>
+        <li><strong>Camera Permission:</strong> Used exclusively when you open the document, ID/KYC, book-split, OCR, or QR/barcode scanner. The camera is never accessed in the background.</li>
+        <li><strong>Zero Broad Storage Permissions:</strong> PDF Scaner uses the Android Photo Picker and system file picker so you only grant access to the specific photos or PDFs you select.</li>
+        <li><strong>Biometric &amp; PIN Lock:</strong> Optional fingerprint, face unlock, or PIN protection is processed locally through Android's native biometric and keystore APIs. Your biometric credentials never leave your device.</li>
+        <li><strong>Network Access:</strong> Used solely for optional Google Sign-In, private Cloud Sync, and AI tools that you explicitly trigger.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. On-Device Processing &amp; Cloud AI Features</h2>
+      <ul>
+        <li><strong>On-Device First:</strong> Auto edge detection, perspective cropping, optical filters, PDF merging/splitting/compression, Word/Excel/PPT/JPG conversions, QR generation, and standard OCR execute locally on your phone.</li>
+        <li><strong>User-Initiated AI Tools:</strong> When you explicitly tap AI Auto-Enhancement, AI Cleanup (shadow, stain, crease, finger, or handwriting removal), Portrait Restoration, Multi-Language Indian &amp; Global AI OCR, AI Document Writer, AI Summarize, or AI Translate, the selected page image or text is securely transmitted over encrypted HTTPS to cloud AI services solely to generate your requested output.</li>
+        <li><strong>No Ad Profiling:</strong> Your scans, documents, and extracted text are never sold, rented, or shared with third-party advertising networks or data brokers.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>4. Data Security &amp; Encrypted Vault</h2>
+      <ul>
+        <li><strong>Local Protection:</strong> Locked vault documents use AES-256 encryption for sensitive text and can be protected behind your custom PIN or device biometrics.</li>
+        <li><strong>Cloud Isolation:</strong> Cloud-synced records are protected by Firebase Authentication, per-user Firestore security rules, and App Check verification so only your signed-in account can read or modify your cloud data.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>5. Sharing, Retention &amp; Your Controls</h2>
+      <ul>
+        <li><strong>Your Sharing Choices:</strong> Documents are only shared externally when you explicitly tap Share, Print, Save to Files, or Export (PDF, DOCX, XLSX, PPTX, JPG, PNG, TXT, CSV).</li>
+        <li><strong>Full Deletion Control:</strong> You can delete any individual scan, page, or saved signature at any time, or use <em>Clear All</em> in Settings to permanently erase all local scans from your device. Signing out immediately disconnects Cloud Sync on the device.</li>
+        <li><strong>Account &amp; Cloud Data Deletion Requests:</strong> To request permanent deletion of your cloud-synced account records, email <a class="link" href="mailto:ssoni373@gmail.com">ssoni373@gmail.com</a> from your signed-in email address.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>6. Children's Privacy, Updates &amp; Contact</h2>
+      <ul>
+        <li>PDF Scaner is a general productivity tool and is not directed to children under 13 years of age. We do not knowingly collect personal data from children.</li>
+        <li>We may update this Privacy Policy periodically to reflect new features or legal requirements. Updates take effect when published on this page and inside the app with a revised effective date.</li>
+        <li><strong>Contact:</strong> For privacy questions or data deletion requests, contact us at <a class="link" href="mailto:ssoni373@gmail.com">ssoni373@gmail.com</a>.</li>
+      </ul>
+    </section>
+
+    <footer>
+      &copy; 2026 PDF Scaner &bull; <a class="link" href="./terms-of-service.html">Terms of Service</a>
+    </footer>
+  </main>
+</body>
+</html>

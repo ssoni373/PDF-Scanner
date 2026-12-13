@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated PDF Scaner user profile and scanner preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID matching the document path userId."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name from Google Sign-In."
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address (owner-private PII)."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional Google profile photo URL."
+        },
+        "defaultCropMode": {
+          "type": "string",
+          "enum": ["AUTO", "MANUAL"],
+          "description": "Preferred document crop mode."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on writes."
+        }
+      },
+      "required": ["userId", "displayName", "defaultCropMode", "createdAt", "updatedAt"]
+    },
+    "CloudScanRecord": {
+      "title": "CloudScanRecord",
+      "description": "Synced metadata, OCR text, and QR payload for a user's scanned document or barcode.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID matching parent users/{userId}."
+        },
+        "localScanId": {
+          "type": "integer",
+          "description": "Corresponding local Room scan ID on the device."
+        },
+        "title": {
+          "type": "string",
+          "description": "User-facing scan title."
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["DOCUMENT", "QR_CODE", "OCR_TEXT", "RECEIPT"],
+          "description": "Scan category kind."
+        },
+        "pageCount": {
+          "type": "integer",
+          "description": "Number of scanned pages compiled in this document."
+        },
+        "extractedText": {
+          "type": "string",
+          "description": "OCR text extracted on-device."
+        },
+        "qrRawValue": {
+          "type": "string",
+          "description": "Decoded QR/barcode raw payload."
+        },
+        "qrFormat": {
+          "type": "string",
+          "description": "Decoded barcode format label."
+        },
+        "qrType": {
+          "type": "string",
+          "enum": ["URL", "WIFI", "EMAIL", "PHONE", "SMS", "TEXT"],
+          "description": "Structured QR content type."
+        },
+        "appliedFilter": {
+          "type": "string",
+          "enum": ["ORIGINAL", "MAGIC_SCAN", "BW_DOC", "GRAYSCALE", "WARM_PAPER"],
+          "description": "Applied optical scan filter."
+        },
+        "cropMode": {
+          "type": "string",
+          "enum": ["AUTO", "MANUAL"],
+          "description": "Crop mode used when preparing this scan."
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether the scan is pinned to the top of the library."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on writes."
+        }
+      },
+      "required": ["userId", "title", "kind", "pageCount", "qrType", "appliedFilter", "cropMode", "pinned", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile and crop preference document."
+    },
+    "/users/{userId}/scans/{scanId}": {
+      "schema": { "$ref": "#/entities/CloudScanRecord" },
+      "description": "Per-user synced document scan records, OCR notes, and QR scan history."
+    }
+  }
+}

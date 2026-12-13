@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-pdfscane-4fe538f2-ef66-4718-830a-5b58ac71e08b</string>
+    <string name="recaptcha_site_key" translatable="false">6LcTD0YuAAAAACq_rM_vy1XDPgRBE63MHCGel_jY</string>
+</resources>
